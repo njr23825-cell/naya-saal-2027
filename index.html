@@ -123,13 +123,11 @@
       animation: popIn 0.3s ease;
     }
 
-    /* Gangster Dossier / Farmaan Card (Original Photo Untouched) */
+    /* Profile Card */
     .dossier-card {
       background: linear-gradient(145deg, #16100a, #211608, #0f0a06);
       border: 2px solid #ffb300;
       box-shadow: 0 12px 32px rgba(255, 179, 0, 0.18);
-      position: relative;
-      overflow: hidden;
     }
     .dossier-top {
       display: flex;
@@ -157,12 +155,11 @@
     }
     .dossier-body {
       display: grid;
-      grid-template-columns: 108px 1fr;
+      grid-template-columns: 106px 1fr;
       gap: 14px;
       align-items: center;
     }
     .photo-wrap {
-      position: relative;
       background: #fff;
       padding: 4px;
       border-radius: 12px;
@@ -177,57 +174,89 @@
       border-radius: 8px;
       display: block;
     }
-    .photo-stamp {
-      position: absolute;
-      bottom: -8px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-6deg);
-      background: #1a0b00;
-      color: #ffd54f;
-      border: 1.5px solid #ffd54f;
-      font-size: 0.66rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 4px;
-      white-space: nowrap;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
-    }
-    .approved-stamp {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      border: 2.5px solid #69f0ae;
-      color: #69f0ae;
-      background: rgba(0, 0, 0, 0.72);
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 6px;
-      transform: rotate(10deg);
-      animation: stampSlam 0.3s ease;
-    }
     .dossier-stats {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 0.88rem;
-      line-height: 1.4;
+      gap: 9px;
+      font-size: 0.9rem;
+      line-height: 1.45;
     }
     .dossier-stats li span {
       color: #ffd54f;
       font-weight: 800;
     }
-    .boss-dialogue {
-      margin-top: 16px;
-      background: rgba(255, 213, 79, 0.1);
-      border-left: 3.5px solid #ff9800;
+
+    /* Dedicated Message Section (Voice Note Style) */
+    .message-card {
+      background: linear-gradient(145deg, rgba(18, 42, 34, 0.85), rgba(14, 24, 38, 0.9));
+      border: 1.5px solid rgba(37, 211, 102, 0.55);
+    }
+    .msg-head-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+    .msg-head-row h2 {
+      margin-bottom: 0;
+    }
+    .audio-status {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #69f0ae;
+      background: rgba(105, 240, 174, 0.16);
+      border: 1px solid rgba(105, 240, 174, 0.4);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .voice-bubble {
+      margin-top: 12px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 213, 79, 0.35);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .msg-avatar-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .msg-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid #25d366;
+      background: #fff;
+      display: block;
+    }
+    .mic-dot {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 20px;
+      height: 20px;
+      background: #25d366;
+      color: #072112;
+      border-radius: 50%;
+      font-size: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      border: 2px solid #0d1d1a;
+    }
+    .boss-audio {
+      width: 100%;
+      height: 44px;
+      display: block;
       border-radius: 10px;
-      padding: 11px 13px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: #fff3d1;
-      line-height: 1.55;
     }
 
     /* Video Frame */
@@ -387,10 +416,6 @@
       55% { opacity: 1; transform: scale(1.02) rotate(0.6deg); }
       100% { opacity: 1; transform: scale(1) rotate(0deg); }
     }
-    @keyframes stampSlam {
-      0% { opacity: 0; transform: scale(2.1) rotate(22deg); }
-      100% { opacity: 1; transform: scale(1) rotate(10deg); }
-    }
   </style>
 </head>
 <body>
@@ -426,36 +451,50 @@
         <p>चाय-नाश्ता साथ रखिए — 2027 का स्वागत कुछ अलग अंदाज़ में! 🎉</p>
       </div>
 
-      <!-- Gangster-Funny Boss Dossier Card (Original Photo) -->
+      <!-- Profile Card -->
       <div class="card dossier-card" id="bossCard">
         <div class="dossier-top">
-          <span class="dossier-tag">🚨 सीधा फ़रमान</span>
-          <span class="dossier-id">फ़ाइल नं. #2027-BOSS</span>
+          <span class="dossier-tag">🕶️ परिचय</span>
+          <span class="dossier-id">फ़ाइल #2027</span>
         </div>
 
-        <div id="approvedStamp" class="approved-stamp hidden">✅ फ़रमान मंज़ूर!</div>
-
-        <div class="dossier-body">
-          <div class="photo-wrap">
-            <img src="photo.jpg" alt="बॉस का फ़रमान" class="boss-photo" onerror="handlePhotoError(this)" />
-            <div class="photo-stamp">🕶️ असली बॉस</div>
+        <div class="dossier-body" id="dossierBody">
+          <div class="photo-wrap" id="photoWrap">
+            <img src="photo.jpg" alt="प्रोफ़ाइल फ़ोटो" class="boss-photo" onerror="handlePhotoError(this)" />
           </div>
           <ul class="dossier-stats">
-            <li><span>पद:</span> 2027 के हेड बॉस 😎</li>
-            <li><span>रुतबा:</span> चाय-नमकीन प्रेमी</li>
-            <li><span>इनाम:</span> 1 किलो गरम गजक 🍬</li>
-            <li><span>आदेश:</span> पूरे साल खुश रहना!</li>
+            <li><span>हिसाब:</span> सीधा और साफ़</li>
+            <li><span>आदत:</span> सीरियस सिचुएशन में हँसना</li>
+            <li><span>वसूली:</span> सिर्फ़ आशीर्वाद (कैश भी चलेगा 💸)</li>
           </ul>
         </div>
+      </div>
 
-        <div class="boss-dialogue">
-          "सुनो रे सब लोग! 2027 में हँसते-मुस्कुराते रहना सबके लिए ज़रूरी है... वरना बिना बताए घर आकर पूरी चाय और नमकीन अकेले ख़त्म कर दूँगा! 🕶️😂"
+      <!-- Dedicated Message Section (Audio) -->
+      <div class="card message-card">
+        <div class="msg-head-row">
+          <h2>💬 मैसेज</h2>
+          <span id="audioStatus" class="audio-status hidden">🔊 चल रहा है...</span>
         </div>
+        <p style="font-size: 0.9rem; opacity: 0.9;">
+          आवाज़ बढ़ाएँ और नीचे प्ले बटन दबाकर मैसेज सुनें:
+        </p>
 
-        <button id="saluteBtn" class="btn btn-gold" onclick="acceptFarmaan()">
-          🫡 जी बॉस, आदेश मंज़ूर है!
-        </button>
-        <div id="saluteReply" class="gate-reply hidden"></div>
+        <div class="voice-bubble">
+          <div class="msg-avatar-wrap">
+            <img src="photo.jpg" alt="मैसेज" class="msg-avatar" onerror="handlePhotoError(this)" />
+            <span class="mic-dot">🎙️</span>
+          </div>
+          <audio id="bossAudio" class="boss-audio" controls preload="metadata">
+            <source src="audio.mp3" type="audio/mpeg" />
+            <source src="audio.m4a" type="audio/mp4" />
+            <source src="audio.ogg" type="audio/ogg" />
+            <source src="audio.wav" type="audio/wav" />
+            <source src="audio.aac" type="audio/aac" />
+            <source src="audio.opus" type="audio/ogg; codecs=opus" />
+            आपका ब्राउज़र ऑडियो सपोर्ट नहीं कर रहा।
+          </audio>
+        </div>
       </div>
 
       <!-- Video Section -->
@@ -545,41 +584,48 @@
   </div>
 
   <script>
-    // Original photo extension fallback
+    // Independent fallback per image tag
     const photoFallbacks = ["photo.jpeg", "photo.png", "boss.jpg", "boss.png"];
-    let photoIdx = 0;
     function handlePhotoError(img) {
-      if (photoIdx < photoFallbacks.length) {
-        img.src = photoFallbacks[photoIdx++];
+      const idx = parseInt(img.dataset.fbIdx || "0", 10);
+      if (idx < photoFallbacks.length) {
+        img.dataset.fbIdx = String(idx + 1);
+        img.src = photoFallbacks[idx];
       } else {
-        document.getElementById("bossCard").style.display = "none";
+        const wrap = img.closest("#photoWrap");
+        if (wrap) {
+          wrap.style.display = "none";
+          document.getElementById("dossierBody").style.gridTemplateColumns = "1fr";
+        }
+        const avWrap = img.closest(".msg-avatar-wrap");
+        if (avWrap) avWrap.style.display = "none";
       }
     }
 
-    // Gangster Farmaan Accept Action
-    let saluteCount = 0;
-    function acceptFarmaan() {
-      saluteCount++;
-      const stamp = document.getElementById("approvedStamp");
-      const reply = document.getElementById("saluteReply");
-      const btn = document.getElementById("saluteBtn");
+    // Audio & Video smart sync (auto-pause each other)
+    const bossAudio = document.getElementById("bossAudio");
+    const mainVideo = document.getElementById("mainVideo");
+    const audioStatus = document.getElementById("audioStatus");
 
-      stamp.classList.remove("hidden");
-      reply.classList.remove("hidden");
+    bossAudio.addEventListener("play", () => {
+      if (!mainVideo.paused) mainVideo.pause();
+      audioStatus.classList.remove("hidden");
+      audioStatus.innerText = "🔊 चल रहा है...";
+      launchFireworks(2);
+    });
 
-      if (saluteCount === 1) {
-        reply.innerText = "😎 शाबाश! हाज़िरी लग गई। अब चुपचाप नीचे वाला वीडियो देखो, वरना दूसरी वार्निंग नहीं मिलेगी!";
-        btn.innerText = "🔥 एक बार और सलाम ठोको!";
-      } else {
-        reply.innerText = `😂 बस करो भाई, ${saluteCount} बार सलाम ठोक दिया! अब चाय बनवाओ और नीचे स्क्रॉल करो!`;
-      }
-      launchFireworks(4);
-    }
+    bossAudio.addEventListener("ended", () => {
+      audioStatus.innerText = "✅ सुन लिया!";
+      launchFireworks(3);
+    });
+
+    mainVideo.addEventListener("play", () => {
+      if (!bossAudio.paused) bossAudio.pause();
+    });
 
     // Video Playback Speed
     function setSpeed(rate, btn) {
-      const vid = document.getElementById("mainVideo");
-      vid.playbackRate = rate;
+      mainVideo.playbackRate = rate;
       document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
     }
@@ -639,7 +685,7 @@
       }, 1700);
     }
 
-    // Joke Generator with visible change animation + counter
+    // Joke Generator
     function showNextJoke() {
       const btn = document.getElementById("jokeBtn");
       const box = document.getElementById("jokeBox");
@@ -762,3 +808,4 @@
   </script>
 </body>
 </html>
+
