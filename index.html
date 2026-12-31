@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>🎉 नव वर्ष 2027 - देसी पारिवारिक अड्डा</title>
-  <meta property="og:title" content="🎉 2027 का स्पेशल देसी पोर्टल (जल्दी खोलें!)" />
-  <meta property="og:description" content="खास वीडियो + 2027 में आपके साथ क्या होने वाला है, अभी चेक करें! 😂🎇" />
+  <title>नव वर्ष 2027 की हार्दिक बधाई!</title>
+  <meta property="og:title" content="नव वर्ष 2027 की हार्दिक बधाई!" />
+  <meta property="og:description" content="अंदर आ जाओ, कुछ मज़ेदार इंतज़ार कर रहा है!" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
@@ -54,7 +54,7 @@
       letter-spacing: 0.3px;
     }
     h1 {
-      font-size: 1.75rem;
+      font-size: 1.72rem;
       line-height: 1.3;
       color: #ffd54f;
       margin-bottom: 8px;
@@ -88,6 +88,7 @@
       text-decoration: none;
     }
     .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.75; cursor: wait; }
     .btn-gold {
       background: linear-gradient(135deg, #ffcc00, #ff7b00);
       color: #1a0b00;
@@ -122,6 +123,113 @@
       animation: popIn 0.3s ease;
     }
 
+    /* Gangster Dossier / Farmaan Card (Original Photo Untouched) */
+    .dossier-card {
+      background: linear-gradient(145deg, #16100a, #211608, #0f0a06);
+      border: 2px solid #ffb300;
+      box-shadow: 0 12px 32px rgba(255, 179, 0, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .dossier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px dashed rgba(255, 213, 79, 0.4);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .dossier-tag {
+      background: #d32f2f;
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+    .dossier-id {
+      font-size: 0.78rem;
+      color: #ffd54f;
+      font-weight: 700;
+    }
+    .dossier-body {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .photo-wrap {
+      position: relative;
+      background: #fff;
+      padding: 4px;
+      border-radius: 12px;
+      border: 2.5px solid #ffd54f;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+    }
+    .boss-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      display: block;
+    }
+    .photo-stamp {
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-6deg);
+      background: #1a0b00;
+      color: #ffd54f;
+      border: 1.5px solid #ffd54f;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.5);
+    }
+    .approved-stamp {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      border: 2.5px solid #69f0ae;
+      color: #69f0ae;
+      background: rgba(0, 0, 0, 0.72);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 6px;
+      transform: rotate(10deg);
+      animation: stampSlam 0.3s ease;
+    }
+    .dossier-stats {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.88rem;
+      line-height: 1.4;
+    }
+    .dossier-stats li span {
+      color: #ffd54f;
+      font-weight: 800;
+    }
+    .boss-dialogue {
+      margin-top: 16px;
+      background: rgba(255, 213, 79, 0.1);
+      border-left: 3.5px solid #ff9800;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #fff3d1;
+      line-height: 1.55;
+    }
+
     /* Video Frame */
     .tv-frame {
       background: #140d29;
@@ -132,11 +240,13 @@
       box-shadow: inset 0 0 15px rgba(255, 179, 0, 0.25);
     }
     .tv-note {
-      background: rgba(255, 153, 0, 0.15);
+      background: rgba(255, 153, 0, 0.16);
+      border-left: 3px solid #ffb300;
       border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
-      color: #ffdf80;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #ffe28a;
       margin-bottom: 10px;
     }
     video {
@@ -146,31 +256,87 @@
       display: block;
       max-height: 420px;
     }
+    .speed-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .speed-label {
+      font-size: 0.84rem;
+      color: #ffe28a;
+      font-weight: 600;
+    }
+    .speed-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 213, 79, 0.45);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .speed-btn.active {
+      background: linear-gradient(135deg, #ffcc00, #ff7b00);
+      color: #1a0b00;
+      border-color: #ffcc00;
+    }
 
     /* Joke / Prediction Box */
     .joke-box {
-      background: rgba(0, 0, 0, 0.38);
+      background: rgba(0, 0, 0, 0.42);
       border: 1.5px dashed #ffd54f;
       border-radius: 16px;
       padding: 16px;
       margin-top: 12px;
-      min-height: 115px;
+      min-height: 125px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      animation: popIn 0.28s ease;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .joke-box.flash {
+      animation: cardFlip 0.36s ease;
+      border-color: #69f0ae;
+      box-shadow: 0 0 18px rgba(105, 240, 174, 0.3);
+    }
+    .joke-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
     }
     .joke-tag {
       font-size: 0.78rem;
       color: #ffae42;
       font-weight: 800;
-      margin-bottom: 6px;
+    }
+    .joke-count {
+      background: rgba(255, 213, 79, 0.2);
+      color: #ffd54f;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
     }
     .joke-text {
       font-size: 1.08rem;
       font-weight: 600;
       color: #ffffff;
       line-height: 1.55;
+    }
+    .joke-hint {
+      text-align: center;
+      font-size: 0.82rem;
+      color: #ffe28a;
+      opacity: 0.9;
+      margin-top: 8px;
     }
 
     /* Fake Resolution Chips */
@@ -206,13 +372,24 @@
     }
     .footer {
       text-align: center;
-      font-size: 0.85rem;
-      color: rgba(255, 248, 231, 0.65);
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: rgba(255, 248, 231, 0.78);
       margin-top: 10px;
+      padding: 0 8px;
     }
     @keyframes popIn {
       from { opacity: 0; transform: translateY(8px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes cardFlip {
+      0% { opacity: 0.3; transform: scale(0.95) rotate(-1deg); }
+      55% { opacity: 1; transform: scale(1.02) rotate(0.6deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+    @keyframes stampSlam {
+      0% { opacity: 0; transform: scale(2.1) rotate(22deg); }
+      100% { opacity: 1; transform: scale(1) rotate(10deg); }
     }
   </style>
 </head>
@@ -220,10 +397,10 @@
   <canvas id="fxCanvas"></canvas>
 
   <div class="container">
-    <!-- STEP 1: DESI RAZAI GATE -->
+    <!-- STEP 1: RAZAI CHECK GATE -->
     <div id="gateScreen">
       <div class="card" style="text-align: center;">
-        <span class="badge">🚨 हाई-सिक्योरिटी देसी जाँच (2027)</span>
+        <span class="badge">🚨 ज़रूरी जाँच (2027)</span>
         <h1>रुकिए! पहले सच बताइए 🥶</h1>
         <p style="margin-top: 10px; font-size: 1.05rem;">
           ईमानदारी से बताना — अभी रज़ाई के अंदर से सिर्फ़ <b>नाक</b> और <b>मोबाइल वाला एक हाथ</b> बाहर निकला हुआ है ना?
@@ -246,47 +423,90 @@
       <div class="card" style="text-align: center;">
         <span class="badge">✨ स्वागत है 2027 ✨</span>
         <h1>नव वर्ष 2027 की हार्दिक शुभकामनाएँ! 🎆</h1>
-        <p>बिना सब्सक्रिप्शन और बिना विज्ञापन वाला हमारा अपना <b>गाँव-फ्लिक्स 2027</b></p>
+        <p>चाय-नाश्ता साथ रखिए — 2027 का स्वागत कुछ अलग अंदाज़ में! 🎉</p>
+      </div>
+
+      <!-- Gangster-Funny Boss Dossier Card (Original Photo) -->
+      <div class="card dossier-card" id="bossCard">
+        <div class="dossier-top">
+          <span class="dossier-tag">🚨 सीधा फ़रमान</span>
+          <span class="dossier-id">फ़ाइल नं. #2027-BOSS</span>
+        </div>
+
+        <div id="approvedStamp" class="approved-stamp hidden">✅ फ़रमान मंज़ूर!</div>
+
+        <div class="dossier-body">
+          <div class="photo-wrap">
+            <img src="photo.jpg" alt="बॉस का फ़रमान" class="boss-photo" onerror="handlePhotoError(this)" />
+            <div class="photo-stamp">🕶️ असली बॉस</div>
+          </div>
+          <ul class="dossier-stats">
+            <li><span>पद:</span> 2027 के हेड बॉस 😎</li>
+            <li><span>रुतबा:</span> चाय-नमकीन प्रेमी</li>
+            <li><span>इनाम:</span> 1 किलो गरम गजक 🍬</li>
+            <li><span>आदेश:</span> पूरे साल खुश रहना!</li>
+          </ul>
+        </div>
+
+        <div class="boss-dialogue">
+          "सुनो रे सब लोग! 2027 में हँसते-मुस्कुराते रहना सबके लिए ज़रूरी है... वरना बिना बताए घर आकर पूरी चाय और नमकीन अकेले ख़त्म कर दूँगा! 🕶️😂"
+        </div>
+
+        <button id="saluteBtn" class="btn btn-gold" onclick="acceptFarmaan()">
+          🫡 जी बॉस, आदेश मंज़ूर है!
+        </button>
+        <div id="saluteReply" class="gate-reply hidden"></div>
       </div>
 
       <!-- Video Section -->
       <div class="card">
         <h2>🎬 2027 का स्पेशल वीडियो</h2>
         <div class="tv-note">
-          ☕ <b>ज़रूरी सूचना:</b> वीडियो 2 मिनट 39 सेकंड का है। अगर हाथ में चाय है तो पहले 2 घूँट मार लो, वरना ठंडी हो जाएगी!
+          ☕ <b>विशेष सूचना:</b> घर के सारे काम (चाय, खाना, साफ़-सफ़ाई) करीब ढाई मिनट के लिए साइड में रख दीजिए और पूरा वीडियो ध्यान से सुनिए!<br />
+          ⚡ अगर जल्दी में हैं, तो नीचे से <b>1.5x या 2x स्पीड</b> भी कर सकते हैं।
         </div>
         <div class="tv-frame">
-          <!-- अगर वीडियो का नाम अलग है, तो नीचे src="video.mp4" बदल दें -->
           <video id="mainVideo" controls playsinline preload="metadata">
             <source src="video.mp4" type="video/mp4" />
             आपका ब्राउज़र वीडियो सपोर्ट नहीं कर रहा।
           </video>
         </div>
+        <div class="speed-row">
+          <span class="speed-label">⏩ स्पीड चुनें:</span>
+          <button class="speed-btn active" onclick="setSpeed(1, this)">1x (नॉर्मल)</button>
+          <button class="speed-btn" onclick="setSpeed(1.5, this)">1.5x</button>
+          <button class="speed-btn" onclick="setSpeed(2, this)">2x (फ़ास्ट)</button>
+        </div>
       </div>
 
-      <!-- Human-Style Village Comedy Predictions -->
+      <!-- Comedy Predictions -->
       <div class="card">
         <h2>🔮 2027 में आपके साथ क्या होगा?</h2>
         <p style="font-size: 0.9rem; opacity: 0.85;">
-          नीचे बटन दबाएं और जानें 2027 की एकदम सटीक (और पक्की) भविष्यवाणी:
+          नीचे बटन दबाएं और हर बार एक नई भविष्यवाणी देखें:
         </p>
 
         <div id="jokeBox" class="joke-box">
-          <div class="joke-tag" id="jokeTag">👇 बटन दबाओ, किस्मत आज़माओ!</div>
+          <div class="joke-header">
+            <span class="joke-tag" id="jokeTag">👇 बटन दबाओ, किस्मत आज़माओ!</span>
+            <span class="joke-count" id="jokeCount">0 / 20</span>
+          </div>
           <div class="joke-text" id="jokeText">
             देखते हैं 2027 में आपके नसीब में शादी का पनीर लिखा है या सुबह का अलार्म...
           </div>
         </div>
 
-        <button class="btn btn-gold" onclick="showNextJoke()">
+        <button id="jokeBtn" class="btn btn-gold" onclick="showNextJoke()">
           🎲 मेरी 2027 की भविष्यवाणी दिखाओ!
         </button>
+        <div class="joke-hint">👆 जितनी बार दबाएंगे, उतनी बार नई भविष्यवाणी आएगी!</div>
+
         <button id="shareBtn" class="btn btn-green hidden" onclick="shareOnWhatsApp()">
           📲 ये वाला जोक WhatsApp ग्रुप में भेजो
         </button>
       </div>
 
-      <!-- Fake Resolutions (Breaks on Jan 2) -->
+      <!-- Fake Resolutions -->
       <div class="card">
         <h2>✋ 2027 का पक्का वादा चुनें</h2>
         <p style="font-size: 0.9rem; opacity: 0.85;">
@@ -319,13 +539,52 @@
 
       <div class="footer">
         पूरे परिवार को 2027 की राम-राम और ढेर सारी शुभकामनाएँ! 🙏<br />
-        (इंजीनियरिंग स्टाइल में बनाया गया — एकदम मुफ़्त!)
+        (चेतावनी: अगर कोई भविष्यवाणी ज़रूरत से ज़्यादा सच लग जाए, तो दिल पर मत लेना — चुपचाप हँसकर आगे बढ़ जाना! 😂)
       </div>
     </div>
   </div>
 
   <script>
-    // --- 20 असली ह्यूमन-स्टाइल देसी जोक्स ---
+    // Original photo extension fallback
+    const photoFallbacks = ["photo.jpeg", "photo.png", "boss.jpg", "boss.png"];
+    let photoIdx = 0;
+    function handlePhotoError(img) {
+      if (photoIdx < photoFallbacks.length) {
+        img.src = photoFallbacks[photoIdx++];
+      } else {
+        document.getElementById("bossCard").style.display = "none";
+      }
+    }
+
+    // Gangster Farmaan Accept Action
+    let saluteCount = 0;
+    function acceptFarmaan() {
+      saluteCount++;
+      const stamp = document.getElementById("approvedStamp");
+      const reply = document.getElementById("saluteReply");
+      const btn = document.getElementById("saluteBtn");
+
+      stamp.classList.remove("hidden");
+      reply.classList.remove("hidden");
+
+      if (saluteCount === 1) {
+        reply.innerText = "😎 शाबाश! हाज़िरी लग गई। अब चुपचाप नीचे वाला वीडियो देखो, वरना दूसरी वार्निंग नहीं मिलेगी!";
+        btn.innerText = "🔥 एक बार और सलाम ठोको!";
+      } else {
+        reply.innerText = `😂 बस करो भाई, ${saluteCount} बार सलाम ठोक दिया! अब चाय बनवाओ और नीचे स्क्रॉल करो!`;
+      }
+      launchFireworks(4);
+    }
+
+    // Video Playback Speed
+    function setSpeed(rate, btn) {
+      const vid = document.getElementById("mainVideo");
+      vid.playbackRate = rate;
+      document.querySelectorAll(".speed-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    // --- 20 असली ह्यूमन-स्टाइल जोक्स ---
     const jokes = [
       "2027 में सुबह 5 बजे उठने का आपका सपना... इस साल भी सुबह 9 बजे ही टूटेगा। अलार्म की इसमें कोई गलती नहीं है।",
       "इस साल आप जब भी किसी शादी में जाएंगे, पनीर की सब्ज़ी में से आखिरी 2 टुकड़े आपके ही हिस्से में आएंगे। किस्मत बुलंद है!",
@@ -358,6 +617,7 @@
 
     let shuffledJokes = [...jokes].sort(() => Math.random() - 0.5);
     let jokeIndex = 0;
+    let shownCount = 0;
     let currentJoke = "";
     let gajakCount = 0;
 
@@ -379,22 +639,47 @@
       }, 1700);
     }
 
-    // Joke Generator
+    // Joke Generator with visible change animation + counter
     function showNextJoke() {
-      if (jokeIndex >= shuffledJokes.length) {
-        shuffledJokes = [...jokes].sort(() => Math.random() - 0.5);
-        jokeIndex = 0;
-      }
-      currentJoke = shuffledJokes[jokeIndex++];
-      const num = Math.floor(Math.random() * 900) + 100;
-      document.getElementById("jokeTag").innerText = `📜 2027 की पक्की भविष्यवाणी #${num}`;
-      document.getElementById("jokeText").innerText = currentJoke;
-      document.getElementById("shareBtn").classList.remove("hidden");
-      launchFireworks(2);
+      const btn = document.getElementById("jokeBtn");
+      const box = document.getElementById("jokeBox");
+      const tag = document.getElementById("jokeTag");
+      const countEl = document.getElementById("jokeCount");
+      const textEl = document.getElementById("jokeText");
+
+      btn.disabled = true;
+      tag.innerText = "🎰 नई भविष्यवाणी निकल रही है...";
+      textEl.innerText = "किस्मत का पिटारा घूम रहा है...";
+      box.classList.remove("flash");
+
+      setTimeout(() => {
+        if (jokeIndex >= shuffledJokes.length) {
+          shuffledJokes = [...jokes].sort(() => Math.random() - 0.5);
+          jokeIndex = 0;
+          shownCount = 0;
+        }
+        currentJoke = shuffledJokes[jokeIndex++];
+        shownCount++;
+
+        tag.innerText = `✨ नई भविष्यवाणी #${shownCount} आ गई!`;
+        countEl.innerText = `${shownCount} / ${jokes.length}`;
+        textEl.innerText = currentJoke;
+
+        void box.offsetWidth;
+        box.classList.add("flash");
+
+        btn.innerText = shownCount < jokes.length
+          ? `🔄 अगली भविष्यवाणी देखो! (${shownCount}/${jokes.length})`
+          : "🔁 फिर से शुरुआत से देखो!";
+        btn.disabled = false;
+
+        document.getElementById("shareBtn").classList.remove("hidden");
+        launchFireworks(2);
+      }, 360);
     }
 
     function shareOnWhatsApp() {
-      const msg = `😂 2027 के लिए मेरी भविष्यवाणी निकली है:\n\n"${currentJoke}"\n\nतुम भी अपनी चेक करो और वीडियो देखो 👇\n${window.location.href}`;
+      const msg = `😂 2027 के लिए मेरी भविष्यवाणी निकली है:\n\n"${currentJoke}"\n\nतुम भी चेक करो 👇\n${window.location.href}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
@@ -458,7 +743,7 @@
         const p = particles[i];
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.08; // gravity
+        p.vy += 0.08;
         p.alpha -= 0.022;
         if (p.alpha <= 0) {
           particles.splice(i, 1);
